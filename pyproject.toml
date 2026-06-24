@@ -146,6 +146,8 @@ ignore-missing-imports = [
     "huggingface_hub",
     "fairchem",
     "fairchem.*",
+    "nvalchemiops",
+    "nvalchemiops.*",
 ]
 
 [tool.pyrefly.errors]
