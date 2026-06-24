@@ -79,7 +79,7 @@ from kups.core.propagator import (
 from kups.core.result import as_result_function
 from kups.core.storage import HDF5StorageWriter
 from kups.core.typing import GroupId, ParticleId, SystemId
-from kups.core.utils.jax import dataclass, key_chain, tree_map
+from kups.core.utils.jax import dataclass, key_chain
 from kups.mcmc.moves import (
     ExchangeChanges,
     ExchangeMove,
@@ -198,13 +198,13 @@ def init_state(key: Array, config: Config) -> WidomState:
     neighborlist_params = UniversalNeighborlistParameters.estimate(
         particles.data.system.counts + num_buffer_particles / n_sys,
         system,
-        tree_map(jnp.maximum, lj_params.cutoff, ewald_params.cutoff),
+        max(lj_params.cutoff, ewald_params.cutoff),
     )
     if blocking_spheres.radii.shape[0] > 0:
         blocking_nlist = UniversalNeighborlistParameters.estimate(
             Table.arange(jnp.array([num_buffer_particles / n_sys]), label=SystemId),
             system,
-            blocking_spheres.system.max_over(blocking_spheres.radii),
+            blocking_spheres.cutoff,
         )
     else:
         blocking_nlist = UniversalNeighborlistParameters(0, 0, 0, 0)
@@ -298,7 +298,7 @@ def make_propagator(
     ]
     if state.is_charged:
         potentials.append(
-            make_ewald_from_state(state_lens, _probe, include_exclusion_mask=True)
+            make_ewald_from_state(state_lens, probe=_probe, include_exclusion_mask=True)
         )
     if state.has_blocking_spheres:
         potentials.append(make_blocking_spheres_from_state(state_lens))

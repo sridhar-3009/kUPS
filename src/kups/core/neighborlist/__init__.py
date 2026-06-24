@@ -77,6 +77,8 @@ from kups.core.neighborlist.adaptive import (
     all_dense_cost,
     cell_list_cost,
     dense_cost,
+    nvalchemi_cell_list_cost,
+    nvalchemi_naive_cost,
 )
 from kups.core.neighborlist.all_connected import (
     InclusionGroupSelector,
@@ -114,6 +116,13 @@ from kups.core.neighborlist.masks import (
     InclusionMatchMask,
     QueriedKeysDedupMask,
     TouchesQueriedKeysMask,
+)
+from kups.core.neighborlist.nvalchemi import (
+    IsNvalchemiCellListParams,
+    IsNvalchemiNaiveParams,
+    NvalchemiCellListNeighborList,
+    NvalchemiNaiveNeighborList,
+    NvalchemiSelector,
 )
 from kups.core.neighborlist.parameters import UniversalNeighborlistParameters
 from kups.core.neighborlist.pipeline import Pipeline
@@ -162,6 +171,8 @@ __all__ = [
     "IsCellListParams",
     "IsDenseNeighborlistParams",
     "IsNeighborListState",
+    "IsNvalchemiCellListParams",
+    "IsNvalchemiNaiveParams",
     "IsUniversalNeighborlistParams",
     "Mask",
     "MaskOnlyCompactor",
@@ -173,6 +184,9 @@ __all__ = [
     "NeighborListFactory",
     "NeighborListPoints",
     "NeighborListSystems",
+    "NvalchemiCellListNeighborList",
+    "NvalchemiNaiveNeighborList",
+    "NvalchemiSelector",
     "Pipeline",
     "PipelineContext",
     "Postprocessor",
@@ -187,4 +201,6 @@ __all__ = [
     "cell_list_cost",
     "dense_cost",
     "neighborlist_changes",
+    "nvalchemi_cell_list_cost",
+    "nvalchemi_naive_cost",
 ]
